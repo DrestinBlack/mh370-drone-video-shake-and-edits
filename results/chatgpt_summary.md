@@ -1,0 +1,9 @@
+# ChatGPT's final summary of Stage 1, Stage 2 and the cross-check (verbatim, relayed by Alex, 2026-11-30 ~19:25 Detroit)
+
+Stage 1. I independently measured frame-to-frame motion in the first 240 frames of the drone video. Two distinct foreground features moved together, but those measurements alone could not distinguish physical camera motion from a software transform.
+
+Stage 2. I tested procedural noise from historical After Effects and Blender builds. My initial search missed both exact rotation settings: it omitted the 36-frame start offset and the 13 Hz frequency used for Y Rotation. Its strongest secondary lead was an After Effects Zoom waveform, which showed some vertical agreement but failed the primary accuracy criterion.
+
+Cross-check. Once Claude supplied the two rotation settings, I tested them against all 22 of my previously frozen measurement tracks. At 23.976 fps and a common 36-frame offset, X Rotation (effective seed 1, 12 Hz) predicted vertical motion, and Y Rotation (effective seed 2, 13 Hz) predicted horizontal motion. With amplitude and drift fitted on frames 0-159, the pair predicted frames 160-239 on my primary foreground track with 0.553 pixels RMS error, within the 0.592-pixel tolerance. None of 999 phase-randomized controls achieved an error that low. After removing quadratic drift and the odd-even frame component, held-out position correlations were +0.988 for the upper boundary's vertical motion and -0.942 for the full frame's horizontal motion.
+
+My measurements therefore strongly corroborate Mick West's identification of the two After Effects rotation waveforms and support software-added jitter in this portion of the video. I independently measured the motion and verified the supplied settings against Adobe's numerical code. The tested CS6 and CC builds produced identical waveforms, leaving the exact software release unresolved.

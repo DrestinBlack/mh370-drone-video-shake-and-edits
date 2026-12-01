@@ -1,0 +1,34 @@
+{
+ "segments": [
+  {
+   "frames": [
+    2370,
+    2583
+   ],
+   "source_frames": [
+    1242,
+    1284
+   ],
+   "hold_lengths": [
+    5
+   ],
+   "holds_counted": 41,
+   "min_match": 0.8889
+  },
+  {
+   "frames": [
+    2612,
+    3131
+   ],
+   "source_frames": [
+    1263,
+    1288
+   ],
+   "hold_lengths": [
+    20
+   ],
+   "holds_counted": 24,
+   "min_match": 0.8795
+  }
+ ]
+}

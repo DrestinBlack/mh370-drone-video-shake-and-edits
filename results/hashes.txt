@@ -1,0 +1,15 @@
+SHA-256 fingerprints
+
+Drone video (Wayback Machine copy of YouTube's re-encode), videos/drone.mp4:
+f11499cc30c23b6ab3cc3284bf601597c16f243e828b55d93a039fbecc07d251
+
+Adobe After Effects CC 12.2.1 update for Mac, downloaded 30 November 2026 from
+https://download.adobe.com/pub/adobe/aftereffects/mac/12.x/AfterEffects_CC_12_2_1_ftr.dmg
+  installer  AfterEffects_CC_12_2_1_ftr.dmg (415,375,792 bytes)
+             76c48c74860f853c3400c272f7beb7187ed6b6e92d53ea5ee45cb670d6b69ef9
+  archive    AfterEffects_CC_12_2_1_ftr/payloads/AdobeAfterEffects12AllTrial-290114014417/AdobeAfterEffects12AllTrial-290114014417.zip
+             80694b9a140c4043c3efb462df652a2fceb3093c1f453564c5f381bed397a4d0
+  library    Assets1/universal/Professional/Adobe After Effects CC.app/Contents/Frameworks/BEE.dylib (7,978,448 bytes)
+             994fe3efc304511d348f041a97cb8a8c27fadf7a9563887dfb2a73c0ffe768e0
+All three match docs/REVERSE_ENGINEERING.md of MickWest/MH370x-Camera-Shake.
+Adobe's software is not included here; download it from Adobe's server with the link above.
