@@ -5,7 +5,7 @@
 | Frames | Content | Script |
 |---|---|---|
 | 0 to about 1280 | The main sequence, with the `wiggle()` shake | `code/fit_shake.py`, `code/gap_check.py` |
-| about 1290 to 1488 | Clouds after the flash, nearly motionless, no shake detected | `code/gap_check.py` |
+| about 1290 to 1488 | Clouds after the flash; the up-down wiggle continues | `code/gap_check.py` |
 | about 1500 to 2370 | Orb close-ups enlarged from earlier frames | `code/closeups.py` |
 | 2370 to 2583 | Replay at 5x slow motion | `code/replays.py` |
 | 2612 to 3131 | Replay at 20x slow motion | `code/replays.py` |
@@ -58,9 +58,13 @@ close-up. The on-screen reticle is enlarged with the picture (`figures/zoom_blow
 
 ## Frames 1290-1488
 
-`code/gap_check.py` measures frame-to-frame motion (phase correlation of blurred frames, with the screen-fixed reticle
-removed) and scores the two wiggles' predicted steps at every start frame. Before the flash the method finds the wiggle
-at start frame 36 in every window tested (rank 1 in frames 1-239, 600-719, 1080-1199 and 1160-1277). In frames
-1290-1488 start frame 36 ranks 6,215th of 8,192 (up-down) and 7,215th of 7,561 (left-right), and the frame steps are
-0.08-0.11 px, against 15-36 px in the windows just before the flash. The picture is nearly still; a much weaker wiggle
-below what the measurement can detect cannot be ruled out.
+`code/gap_check.py` measures frame-to-frame motion by plain cross-correlation of blurred frames (the screen-fixed reticle
+removed) and scores the two wiggles' predicted steps at every start frame of one noise cycle. Checked on frames 1-239,
+it finds the up-down wiggle at start frame 36 (rank 1 of 8,192). In frames 1290-1488, with the 24 fps clock sampled a
+quarter of a frame late (the clock that Mick West's repository finds best for later frames), start frame 36 ranks
+first of 8,192 for the up-down wiggle (r 0.571; best other start 0.377), and first in each half (frames 1290-1388:
+r 0.534; frames 1389-1488: r 0.557). Frame-to-frame motion is about 1.3-2 px. The left-right wiggle is not detected.
+
+A first version of this check used OpenCV's whitened phase correlation. In these nearly featureless frames it locks onto
+the screen-fixed compression grid, reported almost no motion and found no wiggle; its results also changed between
+OpenCV versions. It is not used.

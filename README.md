@@ -61,7 +61,7 @@ This is what the rest contains:
 | Frames | What it is | How we know |
 |---|---|---|
 | 0 to about 1280 | The main sequence, with the `wiggle()` shake | Section 1 |
-| about 1290 to 1488 | Clouds after the flash, nearly motionless; no shake detected | Frame-to-frame motion about 0.1 px, against 15-36 px just before the flash; the same method finds the wiggle in every window before the flash |
+| about 1290 to 1488 | Clouds after the flash; the up-down wiggle continues | Start frame 36 ranks first of 8,192 (r 0.57), and first in each half, with a 24 fps clock; the left-right wiggle is not detected here |
 | about 1500 to 2370 | Orb close-ups: enlargements of earlier frames | 9 of 12 sampled close-ups found inside an earlier frame (match 0.97 to 0.998), mostly at about 6x; black area where the crop runs past the frame edge |
 | 2370 to 2583 | Replay at 5x slow motion | Original frames 1242-1284, each shown exactly 5 times, no blending |
 | 2612 to 3131 | Replay at 20x slow motion | Original frames 1263-1288, each shown exactly 20 times, no blending |
@@ -101,7 +101,7 @@ Details: [docs/ENDING.md](docs/ENDING.md).
 |---|---|
 | "No one has hashed a second full download" of the 2014 installer | Done; it matches |
 | Earlier versions than CC 12.2.1 were not read | CS6 (11.0.2) has the same noise (ChatGPT, emulator) |
-| Frames after 1319: nothing found | Explained: still clouds without shake (1290-1488), then enlarged and slowed-down copies of earlier frames |
+| Frames after 1319: nothing found | The up-down wiggle is found in frames 1290-1488 (clouds after the flash); after that, the video is enlarged and slowed-down copies of earlier frames |
 | One emulator run of each test, by one AI agent | A second, separate emulator run (ChatGPT, Windows builds) |
 
 ## Reproduce it
@@ -131,7 +131,7 @@ prints PASS or FAIL. On GitHub, the **verify** workflow (Actions tab) runs the s
 - The search in section 1 was run after Mick West's settings were known, so it confirms them rather than discovering
   them; ChatGPT's own first search (which did not include start frame 36 or 13 Hz) did not find them.
 - 3 of the 12 sampled close-ups matched only weakly (0.81 to 0.87) and are left unresolved.
-- A much weaker wiggle in frames 1290-1488, below what the measurement can detect, cannot be ruled out.
+- In frames 1290-1488 only the up-down wiggle is detected. These nearly featureless cloud frames depend on the measurement method: a whitened phase correlation locks onto the video's compression grid there (`code/gap_check.py`).
 - The video is YouTube's re-encode (Wayback Machine copy, SHA-256 `f11499cc...d251`).
 - Nothing here says who made the video, and nothing here is about the fate of MH370 itself.
 

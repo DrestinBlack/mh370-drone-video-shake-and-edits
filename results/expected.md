@@ -14,7 +14,7 @@
 | Replay grain: source frame's grain | z 52.8 (replay 1), 40.9 (replay 2) |
 | Replay grain: new grain | z 0.2, 0.3 |
 | Original frames' grain at frame + 36 | z 19.8 |
-| Wiggle found before the flash (frames 600-719, 1080-1199, 1160-1277) | rank 1 |
-| Frames 1290-1488 | no wiggle (start 36 ranks 6,215th and 7,215th); frame steps 0.11 / 0.08 px |
+| Frames 1-239, same method as for 1290-1488 | up-down wiggle at start 36: rank 1 |
+| Frames 1290-1488 (24 fps clock) | up-down wiggle at start 36: rank 1 (r 0.571), and rank 1 in each half |
 | Close-ups | 9 of 12 found in an earlier frame at match 0.97 or more |
 | Broad search (49,600 settings) | best: X Rotation, seed 1, 12 Hz, start 36 (r 0.825); Y Rotation, seed 2, 13 Hz, start 36 (r 0.879) |

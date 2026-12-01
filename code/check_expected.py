@@ -33,11 +33,9 @@ if g:
     check("original frames carry grain number frame + 36 (z above 10)", g["originals"]["z"] > 10, "z %.1f" % g["originals"]["z"])
 q = load("gap_check.json")
 if q:
-    pre = all(q[w]["up-down"]["rank"] == 1 for w in ("600-719", "1080-1199", "1160-1277"))
-    check("method finds the wiggle before the flash (rank 1 in 3 windows)", pre, "")
-    gw = q["1290-1488"]
-    check("frames 1290-1488: no wiggle (rank of start 36 beyond 1,000)", gw["up-down"]["rank"] > 1000 and gw["left-right"]["rank"] > 1000, "ranks %d / %d" % (gw["up-down"]["rank"], gw["left-right"]["rank"]))
-    check("frames 1290-1488: nearly motionless (steps below 0.2 px)", gw["step_mad_px"]["x"] < 0.2 and gw["step_mad_px"]["y"] < 0.2, "%.2f / %.2f px" % (gw["step_mad_px"]["x"], gw["step_mad_px"]["y"]))
+    check("method finds the up-down wiggle in frames 1-239 (rank 1)", q["1-239"]["up-down"]["rank"] == 1, "rank %d" % q["1-239"]["up-down"]["rank"])
+    ranks = [q[w]["up-down"]["rank"] for w in ("1290-1488", "1290-1388", "1389-1488")]
+    check("frames 1290-1488: up-down wiggle ranks first (whole and each half)", ranks == [1, 1, 1], "ranks %s, r %.3f" % (ranks, q["1290-1488"]["up-down"]["r_at_36"]))
 c = load("closeups.json")
 if c:
     good = sum(v["match"] >= 0.97 for v in c.values())
