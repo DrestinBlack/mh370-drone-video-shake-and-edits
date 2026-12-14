@@ -5,9 +5,11 @@ to carry a camera shake made by Adobe After Effects' `wiggle()` expression
 ([Mick West, MH370x-Camera-Shake](https://github.com/MickWest/MH370x-Camera-Shake)). This repository checks that work,
 confirms it with separate code and measurements, and adds new evidence of how the video was edited together.
 
-**Analysis directed by Alex Boge, carried out with Claude (Anthropic) and ChatGPT (OpenAI) working separately. Every
-result here is reproducible: all code and data are in this repository, and one click reruns it (see
-[Reproduce it](#reproduce-it)).**
+**Analysis directed by Alex Boge, carried out with Claude (Anthropic) and ChatGPT (OpenAI) working separately. See [Reproduce it](#reproduce-it) for the original study and the additional tests.**
+
+## December 14 - A response to Arwen
+
+[Does the match survive removing the odd-even beat?](docs/PARITY.md) We ran the test Arwen proposed in Section 7. After removing the alternating component and excluding the opening ten seconds, offset 36 still ranked first on both axes at 24 fps. At 23.976 fps, offset 35 won. See the [earlier replication](docs/AUDIT.md) for the original comparison.
 
 ## The results in brief
 
@@ -105,6 +107,8 @@ Details: [docs/ENDING.md](docs/ENDING.md).
 | One emulator run of each test, by one AI agent | A second, separate emulator run (ChatGPT, Windows builds) |
 
 ## Reproduce it
+
+Run the [December 14 test](docs/PARITY.md#reproduce-the-calculations) separately with `python code/parity.py`. The [December 12 replication](docs/AUDIT.md) uses `python code/audit.py videos/drone.mp4`. The commands below cover the original study.
 
 Everything runs on a normal computer with Python 3, FFmpeg and the packages in `requirements.txt`.
 
